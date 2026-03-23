@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOC DBMS - Courses</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="user-wrapper">
+        <!-- User Sidebar -->
+        <aside class="user-sidebar">
+            <div class="sidebar-header">
+                <h2>📚 MOOC</h2>
+                <p class="user-name">Welcome, Student</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                    <li><a href="courses.html" class="active">📚 Courses</a></li>
+                    <li><a href="enrollment.html">📝 Enroll Now</a></li>
+                    <li class="nav-spacer"></li>
+                    <li><a href="#">👤 My Profile</a></li>
+                    <li><a href="#">⚙️ Settings</a></li>
+                    <li class="logout-item"><a href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="user-content">
+            <header class="user-header-top">
+                <div class="header-info">
+                    <h1>MOOC Database Management System</h1>
+                    <p class="breadcrumb">Courses / My Learning</p>
+                </div>
+                <div class="user-profile">
+                    <span>👤 John Doe</span>
+                </div>
+            </header>
+
+            <main class="user-main">
+                <section class="content-header">
+                    <div class="header-title">
+                        <h2>Available Courses</h2>
+                        <p class="section-description">Browse and enroll in our comprehensive database management courses</p>
+                    </div>
+                </section>
+
+                <!-- Search and Filter Bar -->
+                <section class="search-filter-bar">
+                    <div class="search-box">
+                        <input type="text" id="searchCourses" placeholder="🔍 Search courses...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="Database Fundamentals">Database Fundamentals</option>
+                            <option value="SQL">SQL</option>
+                            <option value="NoSQL">NoSQL</option>
+                            <option value="Data Warehousing">Data Warehousing</option>
+                            <option value="Data Analytics">Data Analytics</option>
+                        </select>
+                        <select id="difficultyFilter" class="filter-select">
+                            <option value="">All Levels</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Courses Grid -->
+                <section class="courses-section">
+                    <div class="courses">
+                        <div class="course-card">
+                            <div class="image-placeholder">DBMS</div>
+                            <div class="content">
+                                <div class="course-meta-top">
+                                    <span class="badge">Database Fundamentals</span>
+                                    <span class="level-badge beginner">Beginner</span>
+                                </div>
+                                <h3>Introduction to Database Management Systems</h3>
+                                <p class="instructor">👨‍🏫 Dr. Smith</p>
+                                <p>Learn the fundamentals of DBMS, including relational databases, SQL, and data modeling.</p>
+                                <div class="course-footer">
+                                    <span class="duration">⏱️ 8 weeks</span>
+                                    <span class="price">💲 $99.99</span>
+                                </div>
+                                <button class="btn">Enroll Now</button>
+                            </div>
+                        </div>
+                        <div class="course-card">
+                            <div class="image-placeholder">SQL</div>
+                            <div class="content">
+                                <div class="course-meta-top">
+                                    <span class="badge">SQL</span>
+                                    <span class="level-badge intermediate">Intermediate</span>
+                                </div>
+                                <h3>Advanced SQL Queries</h3>
+                                <p class="instructor">👨‍🏫 Prof. Johnson</p>
+                                <p>Master complex SQL queries, joins, subqueries, and database optimization techniques.</p>
+                                <div class="course-footer">
+                                    <span class="duration">⏱️ 6 weeks</span>
+                                    <span class="price">💲 $79.99</span>
+                                </div>
+                                <button class="btn">Enroll Now</button>
+                            </div>
+                        </div>
+                        <div class="course-card">
+                            <div class="image-placeholder">NoSQL</div>
+                            <div class="content">
+                                <div class="course-meta-top">
+                                    <span class="badge">NoSQL</span>
+                                    <span class="level-badge advanced">Advanced</span>
+                                </div>
+                                <h3>NoSQL Databases</h3>
+                                <p class="instructor">👨‍🏫 Dr. Brown</p>
+                                <p>Explore non-relational databases like MongoDB, Cassandra, and their use cases.</p>
+                                <div class="course-footer">
+                                    <span class="duration">⏱️ 10 weeks</span>
+                                    <span class="price">💲 $129.99</span>
+                                </div>
+                                <button class="btn">Enroll Now</button>
+                            </div>
+                        </div>
+                        <div class="course-card">
+                            <div class="image-placeholder">Data</div>
+                            <div class="content">
+                                <div class="course-meta-top">
+                                    <span class="badge">Data Warehousing</span>
+                                    <span class="level-badge advanced">Advanced</span>
+                                </div>
+                                <h3>Data Warehousing and Analytics</h3>
+                                <p class="instructor">👨‍🏫 Prof. Davis</p>
+                                <p>Learn about data warehousing, ETL processes, and business intelligence tools.</p>
+                                <div class="course-footer">
+                                    <span class="duration">⏱️ 12 weeks</span>
+                                    <span class="price">💲 $149.99</span>
+                                </div>
+                                <button class="btn">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="user-footer">
+                <p>&copy; 2024 MOOC DBMS. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

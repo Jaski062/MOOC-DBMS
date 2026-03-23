@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOC DBMS - Notifications</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MOOC Database Management System</h1>
+            <p class="admin-subtitle">Email Notifications</p>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="admin-dashboard.html">📊 Dashboard</a></li>
+                <li><a href="admin-courses.html">📚 Manage Courses</a></li>
+                <li><a href="admin-users.html">👥 Manage Users</a></li>
+                <li><a href="admin-notifications.html">📧 Notifications</a></li>
+                <li><a href="admin-reports.html">📈 Reports</a></li>
+                <li><a href="#" id="adminLogoutBtn">🚪 Logout</a></li>
+            </ul>
+        </nav>
+        <main>
+            <div class="admin-header">
+                <h2>Send Email Notifications</h2>
+            </div>
+
+            <div class="notification-form-container">
+                <form id="notificationForm" class="notification-form">
+                    <div class="form-group">
+                        <label for="notificationType">Notification Type:</label>
+                        <select id="notificationType" required>
+                            <option value="">Select type</option>
+                            <option value="announcement">General Announcement</option>
+                            <option value="course-update">Course Update</option>
+                            <option value="enrollment-confirmation">Enrollment Confirmation</option>
+                            <option value="payment-reminder">Payment Reminder</option>
+                            <option value="system-maintenance">System Maintenance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipientType">Recipients:</label>
+                        <select id="recipientType" required>
+                            <option value="">Select recipients</option>
+                            <option value="all-users">All Users</option>
+                            <option value="active-users">Active Users Only</option>
+                            <option value="course-specific">Specific Course Enrollees</option>
+                            <option value="individual">Individual User</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="courseSelectGroup" style="display: none;">
+                        <label for="selectNotificationCourse">Select Course:</label>
+                        <select id="selectNotificationCourse">
+                            <option value="">Choose a course</option>
+                            <option value="1">Introduction to Database Management Systems</option>
+                            <option value="2">Advanced SQL Queries</option>
+                            <option value="3">NoSQL Databases</option>
+                            <option value="4">Data Warehousing and Analytics</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="individualUserGroup" style="display: none;">
+                        <label for="individualUserEmail">User Email:</label>
+                        <input type="email" id="individualUserEmail" placeholder="user@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notificationSubject">Subject:</label>
+                        <input type="text" id="notificationSubject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notificationMessage">Message:</label>
+                        <textarea id="notificationMessage" rows="8" required placeholder="Enter your message here..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sendDate">Send Date & Time:</label>
+                        <input type="datetime-local" id="sendDate" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="saveAsTemplate">
+                            Save as template
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="sendImmediately">
+                            Send immediately
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn admin-btn">Send Notification</button>
+                </form>
+            </div>
+
+            <div class="notification-history">
+                <h3>Recent Notifications</h3>
+                <div class="notifications-list">
+                    <div class="notification-item">
+                        <div class="notification-header">
+                            <h4>Course Update: New SQL Module Added</h4>
+                            <span class="notification-date">2024-03-20 10:30 AM</span>
+                        </div>
+                        <p class="notification-recipients">Sent to: 450 users</p>
+                        <p class="notification-status success">Delivered</p>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-header">
+                            <h4>System Maintenance Notice</h4>
+                            <span class="notification-date">2024-03-18 2:00 PM</span>
+                        </div>
+                        <p class="notification-recipients">Sent to: All users (1,247)</p>
+                        <p class="notification-status success">Delivered</p>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-header">
+                            <h4>Welcome Email - New Enrollment</h4>
+                            <span class="notification-date">2024-03-15 9:15 AM</span>
+                        </div>
+                        <p class="notification-recipients">Sent to: john.doe@email.com</p>
+                        <p class="notification-status success">Delivered</p>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-header">
+                            <h4>Payment Reminder</h4>
+                            <span class="notification-date">2024-03-10 11:00 AM</span>
+                        </div>
+                        <p class="notification-recipients">Sent to: 23 users</p>
+                        <p class="notification-status pending">Scheduled</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2024 MOOC DBMS Admin Panel. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

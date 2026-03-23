@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOC DBMS - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="user-wrapper">
+        <!-- User Sidebar -->
+        <aside class="user-sidebar">
+            <div class="sidebar-header">
+                <h2>📚 MOOC</h2>
+                <p class="user-name">Welcome, Student</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html" class="active">🏠 Dashboard</a></li>
+                    <li><a href="courses.html">📚 Courses</a></li>
+                    <li><a href="enrollment.html">📝 Enroll Now</a></li>
+                    <li class="nav-spacer"></li>
+                    <li><a href="#">👤 My Profile</a></li>
+                    <li><a href="#">⚙️ Settings</a></li>
+                    <li class="logout-item"><a href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="user-content">
+            <header class="user-header-top">
+                <div class="header-info">
+                    <h1>MOOC Database Management System</h1>
+                    <p class="breadcrumb">Dashboard / My Learning</p>
+                </div>
+                <div class="user-profile">
+                    <span>👤 John Doe</span>
+                </div>
+            </header>
+
+            <main class="user-main">
+                <section class="welcome-section">
+                    <h2>Welcome Back! 👋</h2>
+                    <p class="welcome-text">You're making great progress in your learning journey. Here's a quick overview of your courses.</p>
+                </section>
+
+                <section class="quick-stats">
+                    <div class="stat-mini">
+                        <span class="stat-icon">📚</span>
+                        <div>
+                            <p class="stat-label">Enrolled Courses</p>
+                            <p class="stat-value">4</p>
+                        </div>
+                    </div>
+                    <div class="stat-mini">
+                        <span class="stat-icon">✅</span>
+                        <div>
+                            <p class="stat-label">Completed</p>
+                            <p class="stat-value">1</p>
+                        </div>
+                    </div>
+                    <div class="stat-mini">
+                        <span class="stat-icon">⏳</span>
+                        <div>
+                            <p class="stat-label">In Progress</p>
+                            <p class="stat-value">3</p>
+                        </div>
+                    </div>
+                    <div class="stat-mini">
+                        <span class="stat-icon">🎯</span>
+                        <div>
+                            <p class="stat-label">Learning Hours</p>
+                            <p class="stat-value">48</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-section">
+                    <h3>My Learning Path</h3>
+                    <div class="dashboard">
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="font-size: 2.5em; margin-bottom: 10px;">📚</div>
+                                <span class="badge-small">In Progress</span>
+                            </div>
+                            <h3>My Courses</h3>
+                            <p>View and manage your enrolled courses and track progress.</p>
+                            <button class="btn" onclick="window.location.href='courses.html'">View Courses</button>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="font-size: 2.5em; margin-bottom: 10px;">➕</div>
+                                <span class="badge-small">Featured</span>
+                            </div>
+                            <h3>Enroll New Course</h3>
+                            <p>Discover new courses and start your learning journey today.</p>
+                            <button class="btn" onclick="window.location.href='enrollment.html'">Enroll Now</button>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="font-size: 2.5em; margin-bottom: 10px;">📊</div>
+                                <span class="badge-small">Updated</span>
+                            </div>
+                            <h3>My Progress</h3>
+                            <p>Check your learning progress and completion status.</p>
+                            <button class="btn">View Progress</button>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="font-size: 2.5em; margin-bottom: 10px;">👤</div>
+                                <span class="badge-small">Profile</span>
+                            </div>
+                            <h3>My Profile</h3>
+                            <p>Update your personal information and preferences.</p>
+                            <button class="btn">Edit Profile</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="recent-courses">
+                    <div class="section-header">
+                        <h3>Recently Accessed</h3>
+                        <a href="courses.html" class="view-all">View All →</a>
+                    </div>
+                    <div class="course-list">
+                        <div class="course-item">
+                            <div class="course-icon">📊</div>
+                            <div class="course-content">
+                                <h4>Introduction to Database Management Systems</h4>
+                                <p class="course-meta">Dr. Smith • 8 weeks • 60% complete</p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%;"></div>
+                                </div>
+                            </div>
+                            <button class="btn-small">Continue</button>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-icon">💾</div>
+                            <div class="course-content">
+                                <h4>Advanced SQL Queries</h4>
+                                <p class="course-meta">Prof. Johnson • 6 weeks • 30% complete</p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                            <button class="btn-small">Continue</button>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-icon">🎓</div>
+                            <div class="course-content">
+                                <h4>NoSQL Databases</h4>
+                                <p class="course-meta">Dr. Brown • 10 weeks • 100% complete</p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <button class="btn-small">Review</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="user-footer">
+                <p>&copy; 2024 MOOC DBMS. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

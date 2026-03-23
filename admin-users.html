@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOC DBMS - Manage Users</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MOOC Database Management System</h1>
+            <p class="admin-subtitle">User Management</p>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="admin-dashboard.html">📊 Dashboard</a></li>
+                <li><a href="admin-courses.html">📚 Manage Courses</a></li>
+                <li><a href="admin-users.html">👥 Manage Users</a></li>
+                <li><a href="admin-notifications.html">📧 Notifications</a></li>
+                <li><a href="admin-reports.html">📈 Reports</a></li>
+                <li><a href="#" id="adminLogoutBtn">🚪 Logout</a></li>
+            </ul>
+        </nav>
+        <main>
+            <div class="admin-header">
+                <h2>User Management</h2>
+                <div class="search-container">
+                    <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                    <button class="btn admin-btn" onclick="searchUsers()">Search</button>
+                </div>
+            </div>
+
+            <!-- Add Course to User Modal -->
+            <div id="addCourseModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h3>Add Course to User</h3>
+                    <form id="addCourseToUserForm">
+                        <input type="hidden" id="selectedUserId">
+                        <div class="form-group">
+                            <label>Selected User:</label>
+                            <p id="selectedUserName" class="selected-user"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="selectCourse">Select Course:</label>
+                            <select id="selectCourse" required>
+                                <option value="">Choose a course</option>
+                                <option value="1">Introduction to Database Management Systems</option>
+                                <option value="2">Advanced SQL Queries</option>
+                                <option value="3">NoSQL Databases</option>
+                                <option value="4">Data Warehousing and Analytics</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="enrollmentDate">Enrollment Date:</label>
+                            <input type="date" id="enrollmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="enrollmentStatus">Status:</label>
+                            <select id="enrollmentStatus" required>
+                                <option value="active">Active</option>
+                                <option value="completed">Completed</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn admin-btn">Add Course to User</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="users-table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Enrolled Courses</th>
+                            <th>Join Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td>John Doe</td>
+                            <td>john.doe@email.com</td>
+                            <td>3</td>
+                            <td>2024-01-15</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <button class="btn-edit" onclick="viewUserCourses(1, 'John Doe')">View Courses</button>
+                                <button class="btn-add" onclick="addCourseToUser(1, 'John Doe')">Add Course</button>
+                                <button class="btn-delete" onclick="deleteUser(1)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td>jane.smith@email.com</td>
+                            <td>2</td>
+                            <td>2024-02-20</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <button class="btn-edit" onclick="viewUserCourses(2, 'Jane Smith')">View Courses</button>
+                                <button class="btn-add" onclick="addCourseToUser(2, 'Jane Smith')">Add Course</button>
+                                <button class="btn-delete" onclick="deleteUser(2)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Mike Johnson</td>
+                            <td>mike.johnson@email.com</td>
+                            <td>1</td>
+                            <td>2024-03-10</td>
+                            <td><span class="status inactive">Inactive</span></td>
+                            <td>
+                                <button class="btn-edit" onclick="viewUserCourses(3, 'Mike Johnson')">View Courses</button>
+                                <button class="btn-add" onclick="addCourseToUser(3, 'Mike Johnson')">Add Course</button>
+                                <button class="btn-delete" onclick="deleteUser(3)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Sarah Wilson</td>
+                            <td>sarah.wilson@email.com</td>
+                            <td>4</td>
+                            <td>2024-01-05</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <button class="btn-edit" onclick="viewUserCourses(4, 'Sarah Wilson')">View Courses</button>
+                                <button class="btn-add" onclick="addCourseToUser(4, 'Sarah Wilson')">Add Course</button>
+                                <button class="btn-delete" onclick="deleteUser(4)">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- User Courses Modal -->
+            <div id="userCoursesModal" class="modal">
+                <div class="modal-content large-modal">
+                    <span class="close">&times;</span>
+                    <h3 id="userCoursesTitle">User Courses</h3>
+                    <div id="userCoursesList" class="user-courses-list">
+                        <!-- User courses will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2024 MOOC DBMS Admin Panel. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOC DBMS - Enrollment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="user-wrapper">
+        <!-- User Sidebar -->
+        <aside class="user-sidebar">
+            <div class="sidebar-header">
+                <h2>📚 MOOC</h2>
+                <p class="user-name">Welcome, Student</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                    <li><a href="courses.html">📚 Courses</a></li>
+                    <li><a href="enrollment.html" class="active">📝 Enroll Now</a></li>
+                    <li class="nav-spacer"></li>
+                    <li><a href="#">👤 My Profile</a></li>
+                    <li><a href="#">⚙️ Settings</a></li>
+                    <li class="logout-item"><a href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="user-content">
+            <header class="user-header-top">
+                <div class="header-info">
+                    <h1>MOOC Database Management System</h1>
+                    <p class="breadcrumb">Enrollment / Register Course</p>
+                </div>
+                <div class="user-profile">
+                    <span>👤 John Doe</span>
+                </div>
+            </header>
+
+            <main class="user-main">
+                <section class="content-header">
+                    <div class="header-title">
+                        <h2>Enroll in a Course</h2>
+                        <p class="section-description">Complete the form below to register for your chosen course</p>
+                    </div>
+                </section>
+
+                <section class="enrollment-form-section">
+                    <div class="enrollment-form">
+                        <form id="enrollmentForm">
+                            <div class="form-section">
+                                <h3>Course Selection</h3>
+                                <div class="form-group">
+                                    <label for="course">Select Course <span class="required">*</span></label>
+                                    <select id="course" required>
+                                        <option value="">-- Choose a course --</option>
+                                        <option value="Introduction to Database Management Systems">
+                                            Introduction to Database Management Systems - $99.99 (8 weeks)
+                                        </option>
+                                        <option value="Advanced SQL Queries">
+                                            Advanced SQL Queries - $79.99 (6 weeks)
+                                        </option>
+                                        <option value="NoSQL Databases">
+                                            NoSQL Databases - $129.99 (10 weeks)
+                                        </option>
+                                        <option value="Data Warehousing and Analytics">
+                                            Data Warehousing and Analytics - $149.99 (12 weeks)
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Personal Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="name">Full Name <span class="required">*</span></label>
+                                        <input type="text" id="name" placeholder="Enter your full name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number <span class="required">*</span></label>
+                                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email <span class="required">*</span></label>
+                                    <input type="email" id="email" placeholder="Enter your email address" required>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Additional Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="experience">Experience Level</label>
+                                        <select id="experience">
+                                            <option value="">Select Level</option>
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="motivation">Why are you interested?</label>
+                                        <select id="motivation">
+                                            <option value="">Select reason</option>
+                                            <option value="career">Career Development</option>
+                                            <option value="hobby">Personal Interest</option>
+                                            <option value="requirement">Course Requirement</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="comments">Additional Comments (Optional)</label>
+                                    <textarea id="comments" rows="3" placeholder="Any additional information you'd like to share..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-section checkbox-section">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="agree" required>
+                                    <span>I agree to the course terms and conditions</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="newsletter">
+                                    <span>Subscribe to course updates and newsletters</span>
+                                </label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn primary">Complete Enrollment</button>
+                                <button type="reset" class="btn secondary">Clear Form</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="info-section">
+                    <h3>Enrollment Information</h3>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <span class="info-icon">✅</span>
+                            <h4>Instant Access</h4>
+                            <p>Get access to course materials immediately after enrollment.</p>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-icon">📱</span>
+                            <h4>Learn Anywhere</h4>
+                            <p>Access your courses from any device, anytime.</p>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-icon">📜</span>
+                            <h4>Certificate</h4>
+                            <p>Earn a certificate upon course completion.</p>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-icon">🎓</span>
+                            <h4>Lifetime Access</h4>
+                            <p>Access all course materials for a lifetime.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="user-footer">
+                <p>&copy; 2024 MOOC DBMS. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

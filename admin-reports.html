@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOC DBMS - Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MOOC Database Management System</h1>
+            <p class="admin-subtitle">Reports & Analytics</p>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="admin-dashboard.html">📊 Dashboard</a></li>
+                <li><a href="admin-courses.html">📚 Manage Courses</a></li>
+                <li><a href="admin-users.html">👥 Manage Users</a></li>
+                <li><a href="admin-notifications.html">📧 Notifications</a></li>
+                <li><a href="admin-reports.html">📈 Reports</a></li>
+                <li><a href="#" id="adminLogoutBtn">🚪 Logout</a></li>
+            </ul>
+        </nav>
+        <main>
+            <div class="admin-header">
+                <h2>Reports & Analytics</h2>
+                <div class="report-controls">
+                    <select id="reportType">
+                        <option value="enrollment">Enrollment Report</option>
+                        <option value="revenue">Revenue Report</option>
+                        <option value="user-activity">User Activity Report</option>
+                        <option value="course-performance">Course Performance</option>
+                    </select>
+                    <input type="date" id="reportStartDate">
+                    <input type="date" id="reportEndDate">
+                    <button class="btn admin-btn" onclick="generateReport()">Generate Report</button>
+                    <button class="btn admin-btn secondary" onclick="exportReport()">Export PDF</button>
+                </div>
+            </div>
+
+            <div class="report-summary">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h4>Total Revenue</h4>
+                        <p class="summary-value">$45,230</p>
+                        <span class="summary-change positive">+12.5%</span>
+                    </div>
+                    <div class="summary-card">
+                        <h4>New Enrollments</h4>
+                        <p class="summary-value">342</p>
+                        <span class="summary-change positive">+8.2%</span>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Course Completion Rate</h4>
+                        <p class="summary-value">73%</p>
+                        <span class="summary-change negative">-2.1%</span>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Average Course Rating</h4>
+                        <p class="summary-value">4.6</p>
+                        <span class="summary-change positive">+0.3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-charts">
+                <div class="chart-container">
+                    <h3>Enrollment Trends</h3>
+                    <div class="chart-placeholder">
+                        <div class="chart-bar" style="height: 60%; background: var(--primary-red);"></div>
+                        <div class="chart-bar" style="height: 75%; background: var(--accent-red);"></div>
+                        <div class="chart-bar" style="height: 45%; background: var(--primary-red);"></div>
+                        <div class="chart-bar" style="height: 80%; background: var(--accent-red);"></div>
+                        <div class="chart-bar" style="height: 65%; background: var(--primary-red);"></div>
+                        <div class="chart-bar" style="height: 90%; background: var(--accent-red);"></div>
+                    </div>
+                    <div class="chart-labels">
+                        <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Popular Courses</h3>
+                    <div class="popular-courses-list">
+                        <div class="course-stat">
+                            <span class="course-name">Introduction to DBMS</span>
+                            <span class="course-count">450 enrollments</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+                        </div>
+                        <div class="course-stat">
+                            <span class="course-name">Advanced SQL Queries</span>
+                            <span class="course-count">380 enrollments</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 72%;"></div></div>
+                        </div>
+                        <div class="course-stat">
+                            <span class="course-name">Data Warehousing</span>
+                            <span class="course-count">290 enrollments</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 55%;"></div></div>
+                        </div>
+                        <div class="course-stat">
+                            <span class="course-name">NoSQL Databases</span>
+                            <span class="course-count">220 enrollments</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 42%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-reports">
+                <h3>Recent Reports</h3>
+                <div class="reports-list">
+                    <div class="report-item">
+                        <div class="report-info">
+                            <h4>Monthly Enrollment Report - March 2024</h4>
+                            <p>Generated on March 20, 2024</p>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-link">View</button>
+                            <button class="btn-link">Download</button>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-info">
+                            <h4>Revenue Analysis Q1 2024</h4>
+                            <p>Generated on March 15, 2024</p>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-link">View</button>
+                            <button class="btn-link">Download</button>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-info">
+                            <h4>User Activity Report - February 2024</h4>
+                            <p>Generated on March 1, 2024</p>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-link">View</button>
+                            <button class="btn-link">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2024 MOOC DBMS Admin Panel. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

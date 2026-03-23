@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOC DBMS - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>MOOC Admin</h2>
+                <p class="admin-role">Administrator Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin-dashboard.html" class="active">📊 Dashboard</a></li>
+                    <li><a href="admin-courses.html">📚 Manage Courses</a></li>
+                    <li><a href="admin-users.html">👥 Manage Users</a></li>
+                    <li><a href="admin-notifications.html">📧 Notifications</a></li>
+                    <li><a href="admin-reports.html">📈 Reports</a></li>
+                    <li class="logout-item"><a href="#" id="adminLogoutBtn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-content">
+            <header class="admin-header-top">
+                <div class="header-info">
+                    <h1>MOOC Database Management System</h1>
+                    <p class="breadcrumb">Dashboard / Overview</p>
+                </div>
+                <div class="admin-profile">
+                    <span>👤 Admin User</span>
+                </div>
+            </header>
+
+            <main class="admin-main">
+            <main class="admin-main">
+                <section class="stats-section">
+                    <h2>System Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-content">
+                                <h3>Total Courses</h3>
+                                <p class="stat-number">24</p>
+                                <span class="stat-label">Active courses</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <h3>Total Users</h3>
+                                <p class="stat-number">1,247</p>
+                                <span class="stat-label">Registered students</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-content">
+                                <h3>Enrollments</h3>
+                                <p class="stat-number">3,891</p>
+                                <span class="stat-label">Total enrollments</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📧</div>
+                            <div class="stat-content">
+                                <h3>Notifications Sent</h3>
+                                <p class="stat-number">156</p>
+                                <span class="stat-label">This month</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="quick-actions-section">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn primary" onclick="window.location.href='admin-courses.html'">
+                            <span class="action-icon">➕</span>
+                            <span>Add Course</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="window.location.href='admin-users.html'">
+                            <span class="action-icon">➕</span>
+                            <span>Add User</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="window.location.href='admin-notifications.html'">
+                            <span class="action-icon">📧</span>
+                            <span>Send Notification</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="generateReport()">
+                            <span class="action-icon">📊</span>
+                            <span>Generate Report</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="activity-section">
+                    <div class="section-header">
+                        <h2>Recent Activity</h2>
+                        <a href="#" class="view-all">View All →</a>
+                    </div>
+                    <div class="activity-log">
+                        <div class="activity-item">
+                            <span class="activity-badge new">NEW</span>
+                            <span class="activity-time">2 hours ago</span>
+                            <span class="activity-desc">New course "Advanced SQL" was added by Admin</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-badge enrollment">ENROLLMENT</span>
+                            <span class="activity-time">4 hours ago</span>
+                            <span class="activity-desc">John Doe enrolled in DBMS Fundamentals</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-badge notification">NOTIFICATION</span>
+                            <span class="activity-time">6 hours ago</span>
+                            <span class="activity-desc">Bulk notification sent to 150 users</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-badge update">UPDATE</span>
+                            <span class="activity-time">1 day ago</span>
+                            <span class="activity-desc">Course "Data Warehousing" was updated</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <footer class="admin-footer">
+                <p>&copy; 2024 MOOC DBMS Admin Panel. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
